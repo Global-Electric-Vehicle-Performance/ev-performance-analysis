@@ -31,10 +31,9 @@ The SQL pipeline generates several dedicated analytical views designed to answer
 - **Data Modeling:** Star Schema Design, EER Diagrams
 - **Querying & Automation:** DDL, DML, CTEs, CASE Statements, Stored Procedures (`GetVehicleTypeSummary`)
 - **Visualization & BI:** Power BI (DAX Calculated Columns & Visualizations)
-
 Project Structure
 
-
+```text
 ev-performance-analysis/
 │
 ├── SQL/
@@ -42,8 +41,8 @@ ev-performance-analysis/
 │   ├── 02_Data_Cleaning_Pipeline.sql    # CTE-based cleaning & validation
 │   └── 03_Analytical_Views.sql          # Business Views & Stored Procedures
 │
-├── cleaned_ev_analytics.csv            # Processed analytical dataset
+├── cleaned_ev_analytics.csv             # Processed analytical dataset
 ├── electric_vehicle_analytics.csv       # Raw operational data
-├── Data Cleaning.ipynb                 # Python/Pandas EDA & initial cleaning
+├── Data Cleaning.ipynb                  # Python/Pandas EDA & initial cleaning
 ├── Executive Project Proposal.pdf       # Commercial proposal document
-└── README.md                           # Project documentation
+└── README.md                            # Project documentation
