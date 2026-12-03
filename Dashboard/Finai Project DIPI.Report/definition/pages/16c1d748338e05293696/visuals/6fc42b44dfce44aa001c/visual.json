@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "6fc42b44dfce44aa001c",
+  "position": {
+    "x": 1663.812541605645,
+    "y": 149.08054852882441,
+    "z": 7000,
+    "height": 60.736519771002534,
+    "width": 255.82958327785917,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ev_operations"
+                    }
+                  },
+                  "Property": "Mileage_Tier"
+                }
+              },
+              "queryRef": "fact_ev_operations.Mileage_Tier",
+              "nativeQueryRef": "Mileage_Tier",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "Mileage_Tier",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

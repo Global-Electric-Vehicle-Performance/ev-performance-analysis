@@ -1,0 +1,32 @@
+table cleaned_ev_analytics
+	lineageTag: 5c7358e8-5c70-4bbf-9a99-396613e69c37
+
+	column Region_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e138292f-fbfe-414d-921b-0db1f682c835
+		summarizeBy: count
+		sourceColumn: Region_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Name
+		dataType: string
+		lineageTag: 7d7ce95d-8135-4969-b1fe-3714635d9de0
+		summarizeBy: none
+		sourceColumn: Region_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cleaned_ev_analytics = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
+				    ev_analytics_db_dim_region = Source{[Schema="ev_analytics_db",Item="dim_region"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(ev_analytics_db_dim_region, {"ev_analytics_db.fact_ev_operations"})
+				in
+				    #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

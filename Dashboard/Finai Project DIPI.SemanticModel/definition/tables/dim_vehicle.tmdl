@@ -1,0 +1,95 @@
+table dim_vehicle
+	lineageTag: 2b157c96-a1b5-419a-9307-150b4ac89f57
+
+	column Vehicle_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fcbb592-3203-40b4-a82e-238d2bcafb33
+		summarizeBy: none
+		sourceColumn: Vehicle_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Make
+		dataType: string
+		lineageTag: 082a0e0a-f5d3-4bd1-8100-70a5f01a2504
+		summarizeBy: none
+		sourceColumn: Make
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: 9407a935-05fb-4e88-9569-f1db2a641964
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f62f98d-e971-49c7-ab24-cb66e120d866
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Age_Years
+		dataType: int64
+		formatString: 0
+		lineageTag: 008a702b-597e-493f-8e0a-13a2321448d1
+		summarizeBy: none
+		sourceColumn: Vehicle_Age_Years
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Type
+		dataType: string
+		lineageTag: 32661363-568d-4794-af4d-a376c8f09ae4
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Battery_Capacity_kWh
+		dataType: double
+		lineageTag: f55d23fa-c8fd-4416-a4b3-2e209fb52c02
+		summarizeBy: none
+		sourceColumn: Battery_Capacity_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Max_Speed_kmh
+		dataType: int64
+		formatString: 0
+		lineageTag: 43a7a941-493e-4e2b-a9e3-a3c33733d6ba
+		summarizeBy: none
+		sourceColumn: Max_Speed_kmh
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acceleration_0_100_kmh_sec
+		dataType: double
+		lineageTag: 707648e5-fb6c-4de5-9392-921f8cf91020
+		summarizeBy: none
+		sourceColumn: Acceleration_0_100_kmh_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_vehicle = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
+				    ev_analytics_db_dim_vehicle = Source{[Schema="ev_analytics_db",Item="dim_vehicle"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(ev_analytics_db_dim_vehicle, {"ev_analytics_db.fact_ev_operations"})
+				in
+				    #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

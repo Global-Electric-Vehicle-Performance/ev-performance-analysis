@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["cleaned_ev_analytics","dim_region","dim_usage","dim_vehicle","fact_ev_operations","Measuress"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table cleaned_ev_analytics
+ref table dim_region
+ref table dim_usage
+ref table dim_vehicle
+ref table fact_ev_operations
+ref table Measuress
+
+ref cultureInfo en-US
+

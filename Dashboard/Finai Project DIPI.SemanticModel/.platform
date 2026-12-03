@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Finai Project DIPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6211acce-5e70-4d74-999a-92b5c06f5786"
+  }
+}

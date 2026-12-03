@@ -1,0 +1,240 @@
+table Measuress
+	lineageTag: aae972c6-f218-42dd-a0ad-8734e14ced7e
+
+	measure 'Total TCO' = SUM(fact_ev_operations[Total_Cost_of_Ownership_USD])
+		lineageTag: 0c1e96f7-3acd-4488-a35d-3c3404b6b738
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Maintenance Cost' = SUM(fact_ev_operations[Maintenance_Cost_USD])
+		lineageTag: a5e873c9-4f0d-4b49-8f2f-adac4811a02f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Insurance Cost' = SUM(fact_ev_operations[Insurance_Cost_USD])
+		lineageTag: f2921557-c065-42a6-b406-288ae2309289
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Charging Cost' = SUM(fact_ev_operations[Monthly_Charging_Cost_USD])
+		lineageTag: 172302f4-f277-412a-ae77-e7f4133dce76
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Resale Value' = AVERAGE(fact_ev_operations[Resale_Value_USD])
+		lineageTag: a1533a96-075f-4cbd-b91e-29eaaa5d0406
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg TCO per KM' = AVERAGE(fact_ev_operations[TCO_Per_KM])
+		lineageTag: cb711f1d-0c7a-4897-bfa4-e04abd8426a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Battery Health' = AVERAGE(fact_ev_operations[Battery_Health_Percent])
+		lineageTag: efb3315d-b4be-4ebe-bd82-3f480e923a94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Battery Capacity' = AVERAGE(dim_vehicle[Battery_Capacity_kWh])
+		lineageTag: d4080d1e-f9be-475d-8503-1ed75eb0ea43
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Charge Cycles' = SUM(fact_ev_operations[Charge_Cycles])
+		formatString: 0
+		lineageTag: 520130aa-7c2f-467f-bd21-a0b013426a05
+
+	measure 'Avg Charging Power' = AVERAGE(fact_ev_operations[Charging_Power_kW])
+		lineageTag: 60abaaea-6523-49d7-a26d-98638c7a6abe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Range' = AVERAGE(fact_ev_operations[Range_km])
+		lineageTag: f3eaa8f1-b3d3-4c73-9d1e-49b977e95a7c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Charging Time' = AVERAGE(fact_ev_operations[Charging_Time_hr])
+		lineageTag: 88be75ef-74ce-4aa4-8105-67bd6d7936ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Energy Consumption' = AVERAGE(fact_ev_operations[Energy_Consumption_kWh_per_100km])
+		lineageTag: 2647a012-7fb8-4002-a9a8-f93653b33d2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Speed' = AVERAGE(fact_ev_operations[Avg_Speed_kmh])
+		lineageTag: 74a4a843-fad1-4c53-9af6-5f8a2bf65220
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Speed' = MAX(dim_vehicle[Max_Speed_kmh])
+		formatString: 0
+		lineageTag: 52191290-ebc8-46d4-aa69-7c7173a5e684
+
+	measure 'Avg Acceleration' = AVERAGE(dim_vehicle[Acceleration_0_100_kmh_sec])
+		lineageTag: 2fa0c7eb-116d-478f-ac54-b57eb826f07d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Mileage' = SUM(fact_ev_operations[Mileage_km])
+		formatString: 0
+		lineageTag: 8b158d3a-3ace-4f3a-9a43-c58097f73031
+
+	measure 'Avg Mileage' = AVERAGE(fact_ev_operations[Mileage_km])
+		lineageTag: cc6a91a0-95a1-44a3-9d88-92f9f59254b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Electricity Rate' = AVERAGE(fact_ev_operations[Electricity_Cost_USD_per_kWh])
+		lineageTag: ebd14093-f6ab-48d7-a81c-a12db5c42dc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Vehicles' = DISTINCTCOUNT(fact_ev_operations[Vehicle_ID])
+		formatString: 0
+		lineageTag: c125402a-fa2a-46f4-86c6-97742afd321a
+
+	measure 'Number of Operations' = COUNTROWS(fact_ev_operations)
+		formatString: 0
+		lineageTag: 279c5589-9a19-49a7-b967-fb26f50ecad7
+
+	measure 'Total CO2 Saved' = SUM(fact_ev_operations[CO2_Saved_tons])
+		lineageTag: 3da5019f-e16f-41d7-ac12-0fea6a7bacca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg CO2 Saved' = AVERAGE(fact_ev_operations[CO2_Saved_tons])
+		lineageTag: b4e117dd-840e-4bf4-a714-78d35e3b3cbf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CO2 Saved per 10K KM' = AVERAGE(fact_ev_operations[CO2_Saved_Per_10k_KM])
+		lineageTag: 848bbaa4-ce66-4818-ac7e-cc40f79403ad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Carbon Saving Efficiency' = ```
+			
+			        DIVIDE(
+			            [Total CO2 Saved],
+			            [Total Charging Cost] + [Total Maintenance Cost] + [Total Insurance Cost]
+			        ) * 1000
+			```
+		lineageTag: 52a1f40a-5269-4566-81b0-0598213b78ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI TCO' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL TCO</div><div style='font-size:26px;font-weight:600;color:#0B6E4F;margin-top:4px;'>" & FORMAT([Total TCO]/1000000,"$#,0.0")&"M" & "</div></div>"
+		lineageTag: 63adbe78-6a4d-4901-ad38-fbe38faff265
+
+	measure 'Header D1' = "<div style='font-family:Segoe UI,sans-serif;background:#0B6E4F;color:#fff;padding:0 24px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;height:100%;'><b style='font-size:20px;letter-spacing:1px;'>EV ANALYTICS</b><span style='opacity:.85;font-size:14px;'>Financial Performance &amp; TCO</span></div>"
+		lineageTag: e3ff3571-d123-4a75-b4df-d1ce62d1f347
+
+	measure 'KPI MAINT' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #F9A825;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>MAINTENANCE COST</div><div style='font-size:26px;font-weight:600;color:#B7791F;margin-top:4px;'>" & FORMAT([Total Maintenance Cost]/1000000,"$#,0.0")&"M" & "</div></div>"
+		lineageTag: 30700c7b-b221-44be-8592-580862e6944b
+
+	measure 'KPI INS' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #1E88E5;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>INSURANCE COST</div><div style='font-size:26px;font-weight:600;color:#1E88E5;margin-top:4px;'>" & FORMAT([Total Insurance Cost]/1000000,"$#,0.0")&"M" & "</div></div>"
+		lineageTag: 740b6332-58f5-4782-a277-9896280fdf69
+
+	measure 'KPI CHG' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #8E24AA;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>CHARGING COST</div><div style='font-size:26px;font-weight:600;color:#8E24AA;margin-top:4px;'>" & FORMAT([Total Charging Cost]/1000000,"$#,0.0")&"M" & "</div></div>"
+		lineageTag: 27a6b200-1f2d-4fb1-855d-4933162e5aac
+
+	measure 'KPI RESALE' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #08A045;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG RESALE VALUE</div><div style='font-size:26px;font-weight:600;color:#08A045;margin-top:4px;'>" & FORMAT([Avg Resale Value],"$#,0") & "</div></div>"
+		lineageTag: 74978ddd-7767-47af-9dc5-b4970041860b
+
+	measure 'Header D2' = "<div style='font-family:Segoe UI,sans-serif;background:#0B6E4F;color:#fff;padding:0 24px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;height:100%;'><b style='font-size:20px;letter-spacing:1px;'>EV ANALYTICS</b><span style='opacity:.85;font-size:14px;'>Battery Health &amp; Range Efficiency</span></div>"
+		lineageTag: 1c74b2eb-3bd5-4de4-adc7-6487a883860c
+
+	measure 'KPI BH' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG BATTERY HEALTH</div><div style='font-size:26px;font-weight:600;color:#0B6E4F;margin-top:4px;'>" & FORMAT([Avg Battery Health],"0.0")&"%" & "</div></div>"
+		lineageTag: f097a48d-2752-439b-87ec-f9787ed36bd8
+
+	measure 'KPI BCAP' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #F9A825;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG CAPACITY</div><div style='font-size:26px;font-weight:600;color:#B7791F;margin-top:4px;'>" & FORMAT([Avg Battery Capacity],"#,0.0")&" kWh" & "</div></div>"
+		lineageTag: 496f11e3-fb4c-4715-9f09-4ff4a1c77c73
+
+	measure 'KPI CYC' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #1E88E5;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL CHARGE CYCLES</div><div style='font-size:26px;font-weight:600;color:#1E88E5;margin-top:4px;'>" & FORMAT([Total Charge Cycles]/1000000,"#,0.0")&"M" & "</div></div>"
+		lineageTag: 8e32cfab-06ed-4ec7-8df4-7361a96db06a
+
+	measure 'KPI CPW' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #8E24AA;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG CHARGING POWER</div><div style='font-size:26px;font-weight:600;color:#8E24AA;margin-top:4px;'>" & FORMAT([Avg Charging Power],"#,0.0")&" kW" & "</div></div>"
+		lineageTag: 7086d86d-150f-49d6-981e-1f41c03d41b6
+
+	measure 'KPI RNG' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #08A045;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG RANGE</div><div style='font-size:26px;font-weight:600;color:#08A045;margin-top:4px;'>" & FORMAT([Avg Range],"#,0")&" km" & "</div></div>"
+		lineageTag: 6ea4bc23-c166-4e68-9271-a7c870e67ab3
+
+	measure 'KPI CTM' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #E53935;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG CHARGING TIME</div><div style='font-size:26px;font-weight:600;color:#E53935;margin-top:4px;'>" & FORMAT([Avg Charging Time],"#,0.0")&" h" & "</div></div>"
+		lineageTag: a3ef03d5-d8e4-4e8b-ab6b-c702613e283b
+
+	measure 'Header D3' = "<div style='font-family:Segoe UI,sans-serif;background:#0B6E4F;color:#fff;padding:0 24px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;height:100%;'><b style='font-size:20px;letter-spacing:1px;'>EV ANALYTICS</b><span style='opacity:.85;font-size:14px;'>Vehicle Performance &amp; Efficiency</span></div>"
+		lineageTag: 56fc9591-fe5f-426a-a4d2-0d22700e6174
+
+	measure 'KPI EN' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG ENERGY</div><div style='font-size:26px;font-weight:600;color:#0B6E4F;margin-top:4px;'>" & FORMAT([Avg Energy Consumption],"#,0.0")&" kWh/100km" & "</div></div>"
+		lineageTag: ea44e7d4-1f92-440c-969b-032bdb002977
+
+	measure 'KPI SP' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #F9A825;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG SPEED</div><div style='font-size:26px;font-weight:600;color:#B7791F;margin-top:4px;'>" & FORMAT([Avg Speed],"#,0.0")&" km/h" & "</div></div>"
+		lineageTag: 999678b3-4b92-46b8-9cda-bce8aef2131c
+
+	measure 'KPI MX' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #1E88E5;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>MAX SPEED</div><div style='font-size:26px;font-weight:600;color:#1E88E5;margin-top:4px;'>" & FORMAT([Max Speed],"#,0")&" km/h" & "</div></div>"
+		lineageTag: 916f5429-1af5-4045-b20b-0f74bedfcc26
+
+	measure 'KPI AC' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #8E24AA;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG 0-100</div><div style='font-size:26px;font-weight:600;color:#8E24AA;margin-top:4px;'>" & FORMAT([Avg Acceleration],"#,0.0")&" s" & "</div></div>"
+		lineageTag: 5eadd7f5-f2ba-45ef-b23d-c5291e99a608
+
+	measure 'KPI RG3' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #08A045;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG RANGE</div><div style='font-size:26px;font-weight:600;color:#08A045;margin-top:4px;'>" & FORMAT([Avg Range],"#,0")&" km" & "</div></div>"
+		lineageTag: 2d4cf4ce-2e09-4cb8-9183-847493e4e41c
+
+	measure 'KPI ML3' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #E53935;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL MILEAGE</div><div style='font-size:26px;font-weight:600;color:#E53935;margin-top:4px;'>" & FORMAT([Total Mileage]/1000000,"#,0.0")&"M km" & "</div></div>"
+		lineageTag: 88f43f7e-9560-4a84-b37a-581cb3b83494
+
+	measure 'Header D4' = "<div style='font-family:Segoe UI,sans-serif;background:#0B6E4F;color:#fff;padding:0 24px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;height:100%;'><b style='font-size:20px;letter-spacing:1px;'>EV ANALYTICS</b><span style='opacity:.85;font-size:14px;'>Usage &amp; Regional Benchmarking</span></div>"
+		lineageTag: f168867d-3551-459d-baab-3dba0c4411b9
+
+	measure 'KPI ML4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL MILEAGE</div><div style='font-size:26px;font-weight:600;color:#0B6E4F;margin-top:4px;'>" & FORMAT([Total Mileage]/1000000,"#,0.0")&"M km" & "</div></div>"
+		lineageTag: ae8a1259-7c88-462b-aff3-ee909f6fce4a
+
+	measure 'KPI CY4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #F9A825;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL CHARGE CYCLES</div><div style='font-size:26px;font-weight:600;color:#B7791F;margin-top:4px;'>" & FORMAT([Total Charge Cycles]/1000000,"#,0.0")&"M" & "</div></div>"
+		lineageTag: 786fa3bc-e5b3-4d7a-b78e-47a2703abe77
+
+	measure 'KPI AM4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #1E88E5;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG MILEAGE</div><div style='font-size:26px;font-weight:600;color:#1E88E5;margin-top:4px;'>" & FORMAT([Avg Mileage],"#,0")&" km" & "</div></div>"
+		lineageTag: 851f3ecc-c5f6-4be3-98ff-bad5d851334a
+
+	measure 'KPI CC4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #8E24AA;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL CHARGING COST</div><div style='font-size:26px;font-weight:600;color:#8E24AA;margin-top:4px;'>" & FORMAT([Total Charging Cost]/1000000,"$#,0.0")&"M" & "</div></div>"
+		lineageTag: 859cde8e-914e-4726-9194-62ada384bfef
+
+	measure 'KPI ER4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #08A045;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG ELECTRICITY RATE</div><div style='font-size:26px;font-weight:600;color:#08A045;margin-top:4px;'>" & FORMAT([Avg Electricity Rate],"$0.000")&"/kWh" & "</div></div>"
+		lineageTag: c12a4e95-74a9-417e-a5da-0a09ba2cf3cb
+
+	measure 'KPI NV4' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #E53935;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>VEHICLES</div><div style='font-size:26px;font-weight:600;color:#E53935;margin-top:4px;'>" & FORMAT([Number of Vehicles],"#,0")&"" & "</div></div>"
+		lineageTag: e95366e0-28ec-44bf-a847-b1775e595952
+
+	measure 'Header D5' = "<div style='font-family:Segoe UI,sans-serif;background:#0B6E4F;color:#fff;padding:0 24px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;height:100%;'><b style='font-size:20px;letter-spacing:1px;'>EV ANALYTICS</b><span style='opacity:.85;font-size:14px;'>Sustainability &amp; Carbon Impact</span></div>"
+		lineageTag: 920d179f-d66e-49f1-8f0d-9e5ba239f90e
+
+	measure 'KPI CO' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL CO2 SAVED</div><div style='font-size:26px;font-weight:600;color:#0B6E4F;margin-top:4px;'>" & FORMAT([Total CO2 Saved],"#,0")&" t" & "</div></div>"
+		lineageTag: ad09cfc6-a6d0-450b-b8ea-2efc72689189
+
+	measure 'KPI CA' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #F9A825;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG CO2 SAVED</div><div style='font-size:26px;font-weight:600;color:#B7791F;margin-top:4px;'>" & FORMAT([Avg CO2 Saved],"#,0.0")&" t" & "</div></div>"
+		lineageTag: 692b05aa-64a4-473a-845b-3e634dab3566
+
+	measure 'KPI ML5' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #1E88E5;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>TOTAL MILEAGE</div><div style='font-size:26px;font-weight:600;color:#1E88E5;margin-top:4px;'>" & FORMAT([Total Mileage]/1000000,"#,0.0")&"M km" & "</div></div>"
+		lineageTag: f0b6cd7a-c023-4f43-9db7-4a1e013c0be0
+
+	measure 'KPI EN5' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #8E24AA;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>AVG ENERGY</div><div style='font-size:26px;font-weight:600;color:#8E24AA;margin-top:4px;'>" & FORMAT([Avg Energy Consumption],"#,0.0")&" kWh/100km" & "</div></div>"
+		lineageTag: e6b7b654-a01b-455b-8a58-1e8cbea6e62e
+
+	measure 'KPI C10' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #08A045;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>CO2 SAVED / 10K KM</div><div style='font-size:26px;font-weight:600;color:#08A045;margin-top:4px;'>" & FORMAT([CO2 Saved per 10K KM],"#,0.0")&" t" & "</div></div>"
+		lineageTag: 8db89d18-d790-4c2c-b521-eaaafa4493d0
+
+	measure 'KPI CSE' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #E53935;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>CARBON SAVING EFFICIENCY</div><div style='font-size:26px;font-weight:600;color:#E53935;margin-top:4px;'>" & FORMAT([Carbon Saving Efficiency],"0.00")&" kg/$" & "</div></div>"
+		lineageTag: e6993c93-1589-4476-a83d-5a45b5b57abc
+
+	partition Measuress = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
