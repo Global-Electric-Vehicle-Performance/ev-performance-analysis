@@ -3,11 +3,11 @@
   "name": "0aeecd432807b4b6e370",
   "position": {
     "x": 0,
-    "y": 338.65211023831716,
-    "z": 13000,
-    "height": 399.38863000931968,
-    "width": 633.13220609772338,
-    "tabOrder": 13000
+    "y": 319.07566881732038,
+    "z": 12000,
+    "height": 380.9128630705394,
+    "width": 645.311203319502,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "lineChart",
@@ -71,6 +71,39 @@
       }
     },
     "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryAxis": [
         {
           "properties": {
@@ -78,6 +111,19 @@
               "expr": {
                 "Literal": {
                   "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             }
@@ -103,7 +149,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "9D"
                 }
               }
             }
@@ -124,6 +170,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Charging Cost by Year'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

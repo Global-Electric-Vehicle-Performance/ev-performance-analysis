@@ -23,10 +23,9 @@ table dim_region
 		source =
 				let
 				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
-				    dim_region_Table = Source{[Schema="ev_analytics_db",Item="dim_region"]}[Data],
-				  #"Removed columns" = Table.RemoveColumns(dim_region_Table, {"ev_analytics_db.fact_ev_operations"})
+				    ev_analytics_db_dim_region = Source{[Schema="ev_analytics_db",Item="dim_region"]}[Data]
 				in
-				    #"Removed columns"
+				    ev_analytics_db_dim_region
 
 	annotation PBI_ResultType = Table
 

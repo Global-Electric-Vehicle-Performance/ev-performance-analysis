@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "f11241729c407492ea51",
   "position": {
-    "x": 856.97560975609758,
-    "y": 181.7560975609756,
-    "z": 12000,
-    "height": 95.707317073170742,
-    "width": 201.07317073170734,
-    "tabOrder": 12000
+    "x": 1314.3998496279789,
+    "y": 226.02763864108783,
+    "z": 10000,
+    "height": 110,
+    "width": 277,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
@@ -38,6 +38,34 @@
         {
           "properties": {
             "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"

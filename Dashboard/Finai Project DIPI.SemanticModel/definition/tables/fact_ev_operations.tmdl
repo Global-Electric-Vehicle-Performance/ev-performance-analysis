@@ -1,6 +1,15 @@
 table fact_ev_operations
 	lineageTag: 5fa1edad-d653-49f0-bcd1-d03fd2d75db8
 
+	column Operation_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: de191a3a-74b8-4f2a-90e1-55c1aec8144d
+		summarizeBy: count
+		sourceColumn: Operation_ID
+
+		annotation SummarizationSetBy = Automatic
+
 	column Vehicle_ID
 		dataType: int64
 		formatString: 0
@@ -244,10 +253,9 @@ table fact_ev_operations
 		source =
 				let
 				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
-				    ev_analytics_db_fact_ev_operations = Source{[Schema="ev_analytics_db",Item="fact_ev_operations"]}[Data],
-				  #"Removed columns" = Table.RemoveColumns(ev_analytics_db_fact_ev_operations, {"Operation_ID", "ev_analytics_db.dim_region", "ev_analytics_db.dim_usage", "ev_analytics_db.dim_vehicle"})
+				    ev_analytics_db_fact_ev_operations = Source{[Schema="ev_analytics_db",Item="fact_ev_operations"]}[Data]
 				in
-				    #"Removed columns"
+				    ev_analytics_db_fact_ev_operations
 
 	annotation PBI_ResultType = Table
 

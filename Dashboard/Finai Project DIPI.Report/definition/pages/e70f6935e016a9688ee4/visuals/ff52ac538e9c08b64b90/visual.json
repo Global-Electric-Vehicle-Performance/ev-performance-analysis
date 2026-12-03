@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "ff52ac538e9c08b64b90",
   "position": {
-    "x": 10,
-    "y": 116,
-    "z": 2000,
+    "x": 0.069753450186990251,
+    "y": 149.86560660537629,
+    "z": 0,
     "height": 60,
-    "width": 201.66666666666666,
-    "tabOrder": 2000
+    "width": 290,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "slicer",
@@ -51,6 +51,45 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
         }
       ]
     },

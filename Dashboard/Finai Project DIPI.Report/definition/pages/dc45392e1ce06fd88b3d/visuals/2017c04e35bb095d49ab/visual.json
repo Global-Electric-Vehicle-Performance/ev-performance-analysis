@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "2017c04e35bb095d49ab",
   "position": {
-    "x": 10,
-    "y": 500,
-    "z": 16000,
-    "height": 206,
-    "width": 413.33333333333331,
-    "tabOrder": 16000
+    "x": 0,
+    "y": 715.90909090909088,
+    "z": 14000,
+    "height": 359.09090909090907,
+    "width": 645.4545454545455,
+    "tabOrder": 14000
   },
   "visual": {
-    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
-        "dataset": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -27,8 +27,13 @@
                 }
               },
               "queryRef": "dim_region.Region_Name",
-              "nativeQueryRef": "Region_Name"
-            },
+              "nativeQueryRef": "Region_Name",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
                 "Column": {
@@ -42,7 +47,11 @@
               },
               "queryRef": "dim_usage.Usage_Type",
               "nativeQueryRef": "Usage_Type"
-            },
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -59,129 +68,214 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measuress"
+                  }
+                },
+                "Property": "Total Charge Cycles"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
-      "vega": [
+      "labels": [
         {
           "properties": {
-            "provider": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vegaLite'"
-                }
-              }
-            },
-            "jsonSpec": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"mark\":{\"type\":\"bar\",\"cornerRadiusEnd\":2},\"encoding\":{\"x\":{\"field\":\"Region_Name\",\"type\":\"nominal\",\"title\":null,\"axis\":{\"labelAngle\":0}},\"y\":{\"field\":\"Total Charge Cycles\",\"type\":\"quantitative\",\"title\":\"Charge Cycles\",\"axis\":{\"format\":\",.2s\"}},\"color\":{\"field\":\"Usage_Type\",\"type\":\"nominal\",\"scale\":{\"scheme\":\"tableau10\"},\"legend\":{\"orient\":\"top\",\"title\":null}},\"tooltip\":[{\"field\":\"Region_Name\",\"type\":\"nominal\"},{\"field\":\"Usage_Type\",\"type\":\"nominal\"},{\"field\":\"Total Charge Cycles\",\"type\":\"quantitative\",\"format\":\",.0f\"}]}}'"
-                }
-              }
-            },
-            "jsonConfig": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"font\":\"Segoe UI\",\"axis\":{\"labelColor\":\"#4B5563\",\"titleColor\":\"#1F2937\",\"gridColor\":\"#E5E7EB\",\"domainColor\":\"#D1D5DB\"},\"view\":{\"stroke\":null},\"legend\":{\"labelColor\":\"#4B5563\",\"titleColor\":\"#1F2937\"}}'"
-                }
-              }
-            },
-            "enableTooltips": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "enableContextMenu": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "enableContextMenuSelector": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "enableHighlight": {
+            "enableValueDataLabel": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "enableSelection": {
+            "detailColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "detailFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "selectionMaxDataPoints": {
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
-                }
-              }
-            },
-            "selectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'simple'"
-                }
-              }
-            },
-            "version": {
-              "expr": {
-                "Literal": {
-                  "Value": "'6.4.3'"
+                  "Value": "15D"
                 }
               }
             }
           }
         }
       ],
-      "stateManagement": [
+      "dataPoint": [
         {
           "properties": {
-            "denebMetaVersion": {
-              "expr": {
-                "Literal": {
-                  "Value": "'2'"
-                }
-              }
-            },
-            "viewportHeight": {
-              "expr": {
-                "Literal": {
-                  "Value": "137D"
-                }
-              }
-            },
-            "viewportWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "379D"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2563EB'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_usage"
+                          }
+                        },
+                        "Property": "Usage_Type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Personal'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
-        }
-      ],
-      "developer": [
+        },
         {
           "properties": {
-            "version": {
-              "expr": {
-                "Literal": {
-                  "Value": "'2.0.1.0'"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10B981'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_usage"
+                          }
+                        },
+                        "Property": "Usage_Type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Commercial'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_usage"
+                          }
+                        },
+                        "Property": "Usage_Type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Fleet'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -190,6 +284,13 @@
       "background": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
@@ -204,7 +305,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "9D"
                 }
               }
             }
@@ -214,6 +315,13 @@
       "title": [
         {
           "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Charge Cycles by Region and Usage'"
+                }
+              }
+            },
             "show": {
               "expr": {
                 "Literal": {
@@ -221,10 +329,243 @@
                 }
               }
             },
-            "text": {
+            "titleWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "'Charge Cycles by Region and Usage'"
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "'12'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "verticalSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "spaceBelowSubTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveDivider": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "spaceAboveSubtitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#094782'"
+                    }
+                  }
                 }
               }
             }

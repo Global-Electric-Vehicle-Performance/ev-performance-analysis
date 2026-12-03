@@ -86,10 +86,9 @@ table dim_vehicle
 		source =
 				let
 				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
-				    ev_analytics_db_dim_vehicle = Source{[Schema="ev_analytics_db",Item="dim_vehicle"]}[Data],
-				  #"Removed columns" = Table.RemoveColumns(ev_analytics_db_dim_vehicle, {"ev_analytics_db.fact_ev_operations"})
+				    ev_analytics_db_dim_vehicle = Source{[Schema="ev_analytics_db",Item="dim_vehicle"]}[Data]
 				in
-				    #"Removed columns"
+				    ev_analytics_db_dim_vehicle
 
 	annotation PBI_ResultType = Table
 

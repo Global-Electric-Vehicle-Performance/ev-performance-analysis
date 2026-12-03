@@ -16,7 +16,7 @@ table Measuress
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Total Charging Cost' = SUM(fact_ev_operations[Monthly_Charging_Cost_USD])
+	measure 'Total Charging Cost' = SUM(fact_ev_operations[Annual_Charging_Cost_USD])
 		lineageTag: 172302f4-f277-412a-ae77-e7f4133dce76
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -228,6 +228,38 @@ table Measuress
 
 	measure 'KPI CSE' = "<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#fff;border-left:6px solid #E53935;box-shadow:0 1px 4px rgba(0,0,0,.08);'><div style='font-size:11px;color:#6B7280;letter-spacing:1px;'>CARBON SAVING EFFICIENCY</div><div style='font-size:26px;font-weight:600;color:#E53935;margin-top:4px;'>" & FORMAT([Carbon Saving Efficiency],"0.00")&" kg/$" & "</div></div>"
 		lineageTag: e6993c93-1589-4476-a83d-5a45b5b57abc
+
+	measure 'Home KPI Vehicles' =
+			
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:10px;background:rgba(9,25,61,0.75);border:1px solid #38BDF8;box-shadow:0 4px 12px rgba(0,180,216,0.15);'>" &
+			"<div style='font-size:10px;color:#7DD3FC;letter-spacing:1px;font-weight:600;'>TOTAL FLEET VEHICLES</div>" &
+			"<div style='font-size:24px;font-weight:700;color:#FFFFFF;margin-top:4px;'>" & FORMAT(DISTINCTCOUNT(fact_ev_operations[Vehicle_ID]), "#,0") & "</div>" &
+			"</div>"
+		lineageTag: 1255fb8b-1b44-416c-84db-736cf0027363
+
+	measure 'Home KPI Charging' =
+			
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:10px;background:rgba(9,25,61,0.75);border:1px solid #38BDF8;box-shadow:0 4px 12px rgba(0,180,216,0.15);'>" &
+			"<div style='font-size:10px;color:#7DD3FC;letter-spacing:1px;font-weight:600;'>TOTAL CHARGING COST</div>" &
+			"<div style='font-size:24px;font-weight:700;color:#FFFFFF;margin-top:4px;'>" & FORMAT([Total Charging Cost]/1000000, "$#,0.0") & "M</div>" &
+			"</div>"
+		lineageTag: b952c050-4b66-476b-a44d-156a9af29fd4
+
+	measure 'Home KPI Mileage' =
+			
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:10px;background:rgba(9,25,61,0.75);border:1px solid #38BDF8;box-shadow:0 4px 12px rgba(0,180,216,0.15);'>" &
+			"<div style='font-size:10px;color:#7DD3FC;letter-spacing:1px;font-weight:600;'>TOTAL DISTANCE COVERED</div>" &
+			"<div style='font-size:24px;font-weight:700;color:#FFFFFF;margin-top:4px;'>" & FORMAT([Total Mileage]/1000000, "#,0.0") & "M km</div>" &
+			"</div>"
+		lineageTag: a497d6fe-d1d2-4f90-b0cf-19e035bb5e3b
+
+	measure 'Home KPI CO2' =
+			
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:12px 16px;border-radius:10px;background:rgba(9,25,61,0.75);border:1px solid #38BDF8;box-shadow:0 4px 12px rgba(0,180,216,0.15);'>" &
+			"<div style='font-size:10px;color:#7DD3FC;letter-spacing:1px;font-weight:600;'>TOTAL CO₂ SAVED</div>" &
+			"<div style='font-size:24px;font-weight:700;color:#FFFFFF;margin-top:4px;'>" & FORMAT([Total CO2 Saved], "#,0") & " t</div>" &
+			"</div>"
+		lineageTag: e4fc79e0-7ce6-4ac8-9956-c7c3ce92bcb9
 
 	partition Measuress = m
 		mode: import

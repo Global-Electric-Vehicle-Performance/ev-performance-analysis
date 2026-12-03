@@ -1,32 +1,420 @@
 table cleaned_ev_analytics
+	isHidden
 	lineageTag: 5c7358e8-5c70-4bbf-9a99-396613e69c37
 
-	column Region_ID
+	column Vehicle_ID
 		dataType: int64
+		isHidden
 		formatString: 0
-		lineageTag: e138292f-fbfe-414d-921b-0db1f682c835
+		lineageTag: f24cf043-64fb-4681-8d75-7ff0521cbf9f
 		summarizeBy: count
-		sourceColumn: Region_ID
+		sourceColumn: Vehicle_ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
-	column Region_Name
+	column Make
 		dataType: string
-		lineageTag: 7d7ce95d-8135-4969-b1fe-3714635d9de0
+		isHidden
+		lineageTag: 2ef4dabc-71a2-43a1-adb9-f423fc37a001
 		summarizeBy: none
-		sourceColumn: Region_Name
+		sourceColumn: Make
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		isHidden
+		lineageTag: 89de3719-9437-478e-882d-abc621224991
+		summarizeBy: none
+		sourceColumn: Model
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc87fc45-6821-44bf-a5b0-e87814455ad7
+		summarizeBy: sum
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: ebeea97f-9835-4c1e-b32b-256c7ea5f0ac
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Type
+		dataType: string
+		isHidden
+		lineageTag: 5b4cbaae-cc53-4b25-b648-f0f7ba94c019
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Battery_Capacity_kWh
+		dataType: double
+		isHidden
+		lineageTag: ae85efce-8933-437d-8830-523d262708b6
+		summarizeBy: sum
+		sourceColumn: Battery_Capacity_kWh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Battery_Health_%
+		dataType: double
+		isHidden
+		lineageTag: f449be40-65dc-4db8-932f-885fdc98746c
+		summarizeBy: sum
+		sourceColumn: Battery_Health_%
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Range_km
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0818021-471c-4e26-901a-b568e4abb1cf
+		summarizeBy: sum
+		sourceColumn: Range_km
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charging_Power_kW
+		dataType: double
+		isHidden
+		lineageTag: 2eee71a0-aaa6-4473-af56-ee180bb759f5
+		summarizeBy: sum
+		sourceColumn: Charging_Power_kW
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Charging_Time_hr
+		dataType: double
+		isHidden
+		lineageTag: 22a71a8b-e003-4fea-b5e1-716f96c0eead
+		summarizeBy: sum
+		sourceColumn: Charging_Time_hr
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Charge_Cycles
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0517626c-7a19-4c5f-8fe8-2fb72603f314
+		summarizeBy: sum
+		sourceColumn: Charge_Cycles
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Energy_Consumption_kWh_per_100km
+		dataType: double
+		isHidden
+		lineageTag: 58245b34-746d-479d-837d-81a43ce4c121
+		summarizeBy: sum
+		sourceColumn: Energy_Consumption_kWh_per_100km
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mileage_km
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3f9a579-4dd5-4e72-9a06-0d4f7059048c
+		summarizeBy: sum
+		sourceColumn: Mileage_km
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avg_Speed_kmh
+		dataType: double
+		isHidden
+		lineageTag: 5ff06cec-fa97-45aa-8010-e3e13d155610
+		summarizeBy: sum
+		sourceColumn: Avg_Speed_kmh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Max_Speed_kmh
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86ad9995-402c-442f-a07e-7046fee1ca45
+		summarizeBy: sum
+		sourceColumn: Max_Speed_kmh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acceleration_0_100_kmh_sec
+		dataType: double
+		isHidden
+		lineageTag: 2ef9122d-e4ac-48b6-aa19-035da256a1f8
+		summarizeBy: sum
+		sourceColumn: Acceleration_0_100_kmh_sec
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Temperature_C
+		dataType: double
+		isHidden
+		lineageTag: 8b881c7a-ac00-4bcd-aac8-f60d608bbb71
+		summarizeBy: sum
+		sourceColumn: Temperature_C
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Usage_Type
+		dataType: string
+		isHidden
+		lineageTag: 95d7b0c0-df90-43dc-ace2-2f9f054001cd
+		summarizeBy: none
+		sourceColumn: Usage_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CO2_Saved_tons
+		dataType: double
+		isHidden
+		lineageTag: b0e16951-ea7a-4c9a-8c30-34ebb8cd30fe
+		summarizeBy: sum
+		sourceColumn: CO2_Saved_tons
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Maintenance_Cost_USD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: caaae288-af6f-440c-8421-9fec6f587a2d
+		summarizeBy: sum
+		sourceColumn: Maintenance_Cost_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Insurance_Cost_USD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48c13f69-b677-4f28-9b18-7fdd1960b816
+		summarizeBy: sum
+		sourceColumn: Insurance_Cost_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Electricity_Cost_USD_per_kWh
+		dataType: double
+		isHidden
+		lineageTag: 0a5f4282-55d2-4247-bcf5-59e482616b03
+		summarizeBy: sum
+		sourceColumn: Electricity_Cost_USD_per_kWh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Monthly_Charging_Cost_USD
+		dataType: double
+		isHidden
+		lineageTag: d3fa8857-2f90-4e83-a975-6c03b8090984
+		summarizeBy: sum
+		sourceColumn: Monthly_Charging_Cost_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Resale_Value_USD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 94b3967f-566b-4edd-9d45-6b801b8dfe2e
+		summarizeBy: sum
+		sourceColumn: Resale_Value_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Age_Years
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c9dce0f-4d88-4369-9051-39041ffceafc
+		summarizeBy: sum
+		sourceColumn: Vehicle_Age_Years
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Annual_Charging_Cost_USD
+		dataType: double
+		isHidden
+		lineageTag: 54665665-2769-4691-9084-e12d9ff6727c
+		summarizeBy: sum
+		sourceColumn: Annual_Charging_Cost_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Cost_of_Ownership_USD
+		dataType: double
+		isHidden
+		lineageTag: 02094fcf-047b-4058-ab1c-cec47d671313
+		summarizeBy: sum
+		sourceColumn: Total_Cost_of_Ownership_USD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TCO_Per_KM
+		dataType: double
+		isHidden
+		lineageTag: 8a24bbe4-8fb3-483f-a8eb-0527acdf7fd0
+		summarizeBy: sum
+		sourceColumn: TCO_Per_KM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Battery_Health_Status
+		dataType: string
+		isHidden
+		lineageTag: 33c92feb-9d5c-4205-a757-d7b600b3d4b5
+		summarizeBy: none
+		sourceColumn: Battery_Health_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Temperature_Category
+		dataType: string
+		isHidden
+		lineageTag: 97447424-1764-4431-be93-5dd0329aa742
+		summarizeBy: none
+		sourceColumn: Temperature_Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mileage_Tier
+		dataType: string
+		isHidden
+		lineageTag: b5ee31d0-0a0f-49cb-9346-8f3b04d0cb0b
+		summarizeBy: none
+		sourceColumn: Mileage_Tier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CO2_Saved_Per_10k_KM
+		dataType: double
+		isHidden
+		lineageTag: d05c59b8-0fbd-4340-b0f3-432295e5383f
+		summarizeBy: sum
+		sourceColumn: CO2_Saved_Per_10k_KM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition cleaned_ev_analytics = m
 		mode: import
 		source =
 				let
 				    Source = MySQL.Database("localhost", "ev_analytics_db", [ReturnSingleDatabase=true]),
-				    ev_analytics_db_dim_region = Source{[Schema="ev_analytics_db",Item="dim_region"]}[Data],
-				  #"Removed columns" = Table.RemoveColumns(ev_analytics_db_dim_region, {"ev_analytics_db.fact_ev_operations"})
+				    ev_analytics_db_cleaned_ev_analytics = Source{[Schema="ev_analytics_db",Item="cleaned_ev_analytics"]}[Data]
 				in
-				    #"Removed columns"
+				    ev_analytics_db_cleaned_ev_analytics
+
+	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
 
