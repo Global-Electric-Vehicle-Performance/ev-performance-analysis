@@ -1,0 +1,262 @@
+table Measuress
+	lineageTag: 3c02cec4-b8cb-4485-8331-47e3f745f799
+
+	measure Vehicles = DISTINCTCOUNT ( fact_ev_operations[Vehicle_ID] )
+		lineageTag: 216a32c0-b238-49a4-a598-8da49e5bf64e
+
+	measure 'Total Mileage km' = SUM ( fact_ev_operations[Mileage_km] )
+		lineageTag: ffb8aa9b-535d-426e-a05d-62845045a486
+
+	measure 'Share of Vehicles %' = DIVIDE ( [Vehicles], CALCULATE ( [Vehicles], ALL ( fact_ev_operations ) ) )
+		lineageTag: d2a7ce93-7ece-425a-8069-07262ff04d35
+
+	measure 'Annual Charging Cost USD (corrected)' =
+			
+			SUMX (
+			    fact_ev_operations,
+			    fact_ev_operations[Electricity_Cost_USD_per_kWh]
+			        * fact_ev_operations[Energy_Consumption_kWh_per_100km]
+			        * DIVIDE (
+			            fact_ev_operations[Mileage_km],
+			            RELATED ( dim_vehicle[Vehicle_Age_Years] )
+			        )
+			        / 100
+			)
+		lineageTag: a6836656-808b-4023-a21f-12c95152d146
+
+	measure 'Maintenance Cost USD' = SUM ( fact_ev_operations[Maintenance_Cost_USD] )
+		lineageTag: 2c9bcb48-6f11-44f6-9fd5-8a9a609b144c
+
+	measure 'Insurance Cost USD' = SUM ( fact_ev_operations[Insurance_Cost_USD] )
+		lineageTag: 5bb08f97-0252-4f10-8be0-b8967d1795aa
+
+	measure 'Operating Cost USD' = [Maintenance Cost USD] + [Insurance Cost USD] + [Annual Charging Cost USD (corrected)]
+		lineageTag: 99be4177-f165-4a3a-b84e-ed3460bfef96
+
+	measure 'Operating Cost per Vehicle USD' = DIVIDE ( [Operating Cost USD], [Vehicles] )
+		lineageTag: c377fdc5-b5fa-4b4d-b8cf-b4bef716cee0
+
+	measure 'Charging Share %' = DIVIDE ( [Annual Charging Cost USD (corrected)], [Operating Cost USD] )
+		lineageTag: 31b099d0-b9d9-40b8-bd62-f071d35feef9
+
+	measure 'Insurance Share %' = DIVIDE ( [Insurance Cost USD], [Operating Cost USD] )
+		lineageTag: a2c501e8-2866-48c3-b037-e9ed870eca6b
+
+	measure 'Maintenance Share %' = DIVIDE ( [Maintenance Cost USD], [Operating Cost USD] )
+		lineageTag: c3863023-57bd-4f59-9e13-2f9d86c60325
+
+	measure 'Operating Cost per km (US cents)' = DIVIDE ( [Operating Cost USD], [Total Mileage km] ) * 100
+		lineageTag: d5d3e30b-793e-4cd0-acc3-ab43b0dfad67
+
+	measure 'Median Operating Cost per km (US cents)' =
+			
+			MEDIANX (
+			    fact_ev_operations,
+			    DIVIDE (
+			        fact_ev_operations[Maintenance_Cost_USD]
+			            + fact_ev_operations[Insurance_Cost_USD]
+			            + fact_ev_operations[Electricity_Cost_USD_per_kWh]
+			                * fact_ev_operations[Energy_Consumption_kWh_per_100km]
+			                * DIVIDE (
+			                    fact_ev_operations[Mileage_km],
+			                    RELATED ( dim_vehicle[Vehicle_Age_Years] )
+			                ) / 100,
+			        fact_ev_operations[Mileage_km]
+			    ) * 100
+			)
+		lineageTag: 0b4d8095-521f-4930-95fc-208ee9efe209
+
+	measure 'Monthly Charging Cost USD (corrected)' = DIVIDE ( [Annual Charging Cost USD (corrected)], 12 )
+		lineageTag: c6dbd7ee-2a14-48b9-ad1b-5458c68579f1
+
+	measure 'Avg Resale Value USD' = AVERAGE ( fact_ev_operations[Resale_Value_USD] )
+		lineageTag: ee63ec70-720a-4ade-b395-0c59ad536eab
+
+	measure 'Median Resale Value USD' = MEDIAN ( fact_ev_operations[Resale_Value_USD] )
+		lineageTag: 0fc3b8c6-c4af-4aee-bbf6-411a14183b06
+
+	measure 'Avg Battery Health %' = AVERAGE ( fact_ev_operations[Battery_Health_Percent] )
+		lineageTag: aca583fe-4513-47b6-beeb-7457e69d4f45
+
+	measure 'Median Battery Health %' = MEDIAN ( fact_ev_operations[Battery_Health_Percent] )
+		lineageTag: c9536891-2298-4087-bff2-947d491651af
+
+	measure 'Share Health Above 85 %' =
+			DIVIDE (
+			            CALCULATE (
+			                [Vehicles],
+			                fact_ev_operations[Battery_Health_Status] = "Good (>85%)"
+			            ),
+			            [Vehicles]
+			        )
+		lineageTag: 4a7389a1-4242-4064-8d7d-8c5b66fbcb9b
+
+	measure 'Share Health Below 80 %' =
+			DIVIDE (
+			            CALCULATE (
+			                [Vehicles],
+			                fact_ev_operations[Battery_Health_Percent] < 80
+			            ),
+			            [Vehicles]
+			        )
+		lineageTag: a750b5b7-366e-4052-af61-17322d94a951
+
+	measure 'Total Charge Cycles' = SUM ( fact_ev_operations[Charge_Cycles] )
+		lineageTag: d0deffd9-823c-4c36-a41d-018bc333eab6
+
+	measure 'Avg Charge Cycles' = AVERAGE ( fact_ev_operations[Charge_Cycles] )
+		lineageTag: 44d43f1c-06a6-4036-8785-ada40252a002
+
+	measure 'Avg Battery Capacity kWh' = AVERAGE ( dim_vehicle[Battery_Capacity_kWh] )
+		lineageTag: ce2a0dc9-048b-4df2-ba29-a2ce87f56748
+
+	measure 'Avg Range km' = AVERAGE ( fact_ev_operations[Range_km] )
+		lineageTag: 967754de-9b1c-4fad-a185-082863660907
+
+	measure 'Avg Energy kWh per 100km' = AVERAGE ( fact_ev_operations[Energy_Consumption_kWh_per_100km] )
+		lineageTag: 808bcbb9-3ea0-4f44-89eb-c465de79630c
+
+	measure 'Avg Speed km/h' = AVERAGE ( fact_ev_operations[Avg_Speed_kmh] )
+		lineageTag: 00d30a22-6e8d-486b-9385-726d9ce98aae
+
+	measure 'Avg 0-100 s' = AVERAGE ( dim_vehicle[Acceleration_0_100_kmh_sec] )
+		lineageTag: 271dc36d-51b1-40b4-aca1-4da0338a248c
+
+	measure 'Avg Charging Power kW' = AVERAGE ( fact_ev_operations[Charging_Power_kW] )
+		lineageTag: a681e8de-ea63-469d-aaf7-84b2511bee1c
+
+	measure 'Median Charging Time h' = MEDIAN ( fact_ev_operations[Charging_Time_hr] )
+		lineageTag: 8d82fe25-ff80-4a77-b285-3889f3ed2bce
+
+	measure 'P90 Charging Time h' = PERCENTILEX.INC ( fact_ev_operations, fact_ev_operations[Charging_Time_hr], 0.9 )
+		lineageTag: d62253c3-a939-410c-8ac3-284f8931e400
+
+	measure 'Avg Charging Time h' = AVERAGE ( fact_ev_operations[Charging_Time_hr] )
+		lineageTag: eb0fd47f-d406-4b7d-8fb9-cc6c5b38b51c
+
+	measure 'Energy vs Fleet %' =
+			DIVIDE (
+			            [Avg Energy kWh per 100km],
+			            CALCULATE (
+			                [Avg Energy kWh per 100km],
+			                ALL ( dim_vehicle[Make] )
+			            )
+			        ) - 1
+		lineageTag: fa7d320d-c5ca-442c-98eb-86fcd174fc7c
+
+	measure 'Range vs Fleet %' =
+			DIVIDE (
+			            [Avg Range km],
+			            CALCULATE (
+			                [Avg Range km],
+			                ALL ( dim_vehicle[Make] )
+			            )
+			        ) - 1
+		lineageTag: 6469483a-8285-4435-b714-aec6da8cc6ef
+
+	measure 'CO2 Saved t' = SUM ( fact_ev_operations[CO2_Saved_tons] )
+		lineageTag: 55ddcf5a-edb3-49ef-8b8b-a91c1524fa3a
+
+	measure 'CO2 Share %' =
+			DIVIDE (
+			            [CO2 Saved t],
+			            CALCULATE ( [CO2 Saved t], ALL ( fact_ev_operations ) )
+			        )
+		lineageTag: 8f480868-495f-492b-a1fc-0526de365b0f
+
+	measure 'CO2 per USD of Operating Cost (kg/$)' = DIVIDE ( [CO2 Saved t] * 1000, [Operating Cost USD] )
+		lineageTag: 6c2e76c7-99d2-46d4-83a8-d2eeb8993d48
+
+	measure 'Mileage Share by Region %' =
+			DIVIDE (
+			            [Total Mileage km],
+			            CALCULATE ( [Total Mileage km], ALL ( dim_region ) )
+			        )
+		lineageTag: 5bae053d-6ff1-45e8-a662-6f5cb4fe7652
+
+	measure 'Usage Share %' = DIVIDE ( [Vehicles], CALCULATE ( [Vehicles], ALL ( dim_usage ) ) )
+		lineageTag: c6b4fff8-9ea5-4969-8947-6e66f43bed64
+
+	measure 'Carbon Saving Efficiency' =
+			
+			DIVIDE(
+			    SUM('fact_ev_operations'[CO2_Saved_tons]),
+			    SUM('fact_ev_operations'[Annual_Charging_Cost_USD]) +
+			    SUM('fact_ev_operations'[Maintenance_Cost_USD]) +
+			    SUM('fact_ev_operations'[Insurance_Cost_USD]),
+			    0
+			) * 1000
+		lineageTag: c8da60d2-33d5-43de-816c-502dd463671f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Home_KPI_Vehicles =
+			
+			VAR _val = FORMAT(DISTINCTCOUNT(cleaned_ev_analytics[Vehicle_ID]), "#,##0")
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:#F8FAFC;border-left:5px solid #0284C7;border-radius:8px;padding:10px 14px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+			  <div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.6px;'>TOTAL FLEET VEHICLES</div>
+			  <div style='font-size:24px;font-weight:800;color:#071330;margin-top:2px;'>" & _val & " EVs</div>
+			</div>"
+		lineageTag: c917d078-5eef-464f-a1e5-14dcc870c4af
+
+	measure Home_KPI_Charging =
+			
+			VAR _val = FORMAT(DIVIDE(SUM(cleaned_ev_analytics[Annual_Charging_Cost_USD]), 1000000), "$0.0") & "M"
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:#F8FAFC;border-left:5px solid #7C3AED;border-radius:8px;padding:10px 14px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+			  <div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.6px;'>ANNUAL CHARGING COST</div>
+			  <div style='font-size:24px;font-weight:800;color:#071330;margin-top:2px;'>" & _val & "</div>
+			</div>"
+		lineageTag: ae3ac0d2-d2f8-4526-ab12-43151f8a6e64
+
+	measure Home_KPI_Mileage =
+			
+			VAR _val = FORMAT(DIVIDE(SUM(cleaned_ev_analytics[Mileage_km]), 1000000), "0.0") & "M km"
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:#F8FAFC;border-left:5px solid #10B981;border-radius:8px;padding:10px 14px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+			  <div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.6px;'>TOTAL FLEET DISTANCE</div>
+			  <div style='font-size:24px;font-weight:800;color:#071330;margin-top:2px;'>" & _val & "</div>
+			</div>"
+		lineageTag: e3ac0583-1499-4503-8067-55b49f48eb6e
+
+	measure Home_KPI_CO2 =
+			
+			VAR _val = FORMAT(SUM(cleaned_ev_analytics[CO2_Saved_tons]), "#,##0") & " t"
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:#F8FAFC;border-left:5px solid #F59E0B;border-radius:8px;padding:10px 14px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;'>
+			  <div style='font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:0.6px;'>TOTAL CO₂ OFFSET</div>
+			  <div style='font-size:24px;font-weight:800;color:#071330;margin-top:2px;'>" & _val & "</div>
+			</div>"
+		lineageTag: 1d196843-88ed-4121-8301-d83d9208b00a
+
+	measure Make_Profile_Title_HTML =
+			
+			VAR _make = UPPER(SELECTEDVALUE(cleaned_ev_analytics[Make], "ALL BRANDS"))
+			VAR _count = FORMAT(DISTINCTCOUNT(cleaned_ev_analytics[Vehicle_ID]), "#,##0")
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;background:linear-gradient(90deg,#071330 0%,#0F294A 70%,#0284C7 100%);border-radius:10px;padding:10px 20px;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;color:#FFFFFF;border-bottom:3px solid #38BDF8;'>
+			  <div style='display:flex;align-items:center;gap:12px;'>
+			    <span style='background:#0284C7;color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:1px;'>MANUFACTURER PROFILE</span>
+			    <span style='font-size:22px;font-weight:800;letter-spacing:0.8px;'>" & _make & "</span>
+			  </div>
+			  <div style='font-size:12px;font-weight:600;color:#BAE6FD;'>
+			    Active Fleet: <strong style='color:#FFFFFF;font-size:14px;'>" & _count & " EVs</strong>
+			  </div>
+			</div>"
+		lineageTag: 048c0ff5-5479-4cfd-8fa9-6314ebd0a069
+
+	column Measure
+		lineageTag: 9ed404de-5037-46a3-9481-eec1aaf7feac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measure]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measuress = calculated
+		mode: import
+		source = DATATABLE("Measure", STRING, {{"EV Analytics Measures"}})
+
+	annotation PBI_Id = 12780b9350e04975a1512ed8b7c41104
+
